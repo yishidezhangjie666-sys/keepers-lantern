@@ -121,8 +121,10 @@ function syncHud() {
   id('clockLabel').textContent = won ? 'Ship clear of rocks' : 'Ship arrives in';
   id('clock').textContent = clockText(remaining);
   id('clock').parentElement.classList.toggle('urgent', !won && remaining <= 60);
-  id('objective').textContent = won ? 'The ship has turned out to sea.' : world.stage === 2 && !ended
-    ? 'The lamp is ready. Strike the flint.' : 'Light the lamp before the ship arrives.';
+  id('objective').textContent = won ? 'The ship has turned out to sea.'
+    : ended ? 'The ship never saw the light'
+    : world.stage === 2 ? 'The lamp is ready. Strike the flint.'
+    : 'Light the lamp before the ship arrives.';
 
   for (const button of hotspotButtons) {
     const spot = world.hotspots[button.dataset.hotspot];
