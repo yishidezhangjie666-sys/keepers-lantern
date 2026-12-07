@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Keeper’s Lantern</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns='http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox='0%200%2032%2032'%3E%3Crect%20width='32'%20height='32'%20rx='6'%20fill='%231b242d'/%3E%3Cpath%20d='M8%2011L16%205L24%2011L22%2024L10%2024Z'%20fill='%23dfac68'/%3E%3Cpath%20d='M12%2013H20V21H12Z'%20fill='%23fff1b5'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main id="game" aria-label="The Keeper’s Lantern">
+    <header class="masthead">
+      <div class="identity">
+        <span class="emblem" aria-hidden="true">✦</span>
+        <div><div class="small">Gull Rock Light Station</div><div class="mast-title">The Keeper’s Lantern</div></div>
+      </div>
+      <div class="objective"><span class="small">Keeper’s orders</span><strong id="objective">Light the lamp before the ship arrives.</strong></div>
+      <div class="clock"><span id="clockLabel" class="small">Ship arrives in</span><strong id="clock">10:00</strong></div>
+    </header>
+    <section id="scene" aria-label="The lighthouse lamp room">
+      <canvas id="painting" width="1280" height="620" aria-hidden="true"></canvas>
+      <div id="hotspots"></div>
+      <div id="cursor" hidden aria-hidden="true"></div>
+      <button id="dialogue" type="button" hidden>
+        <span id="speaker" class="small"></span>
+        <span id="line"></span>
+        <span class="advance" aria-hidden="true">⌄</span>
+      </button>
+      <div id="overlay">
+        <section class="card title-card" id="title">
+          <span class="small">Gull Rock • A storm at dusk</span>
+          <div class="title-emblem" aria-hidden="true">✦</div>
+          <h1>The Keeper’s<br><em>Lantern</em></h1>
+          <p>A ship is bearing down on the rocks.<br>Light the lamp before it arrives.</p>
+          <button class="action" id="begin">Click to begin <span aria-hidden="true">→</span></button>
+        </section>
+        <section class="card end-card" id="ending" hidden>
+          <span class="small" id="endStation">Gull Rock • Signal received</span>
+          <h2 id="result"></h2>
+          <p id="epilogue"></p>
+          <div class="results">
+            <div><span class="small">Puzzles solved</span><strong id="solved"></strong></div>
+            <div><span class="small">Time used</span><strong id="used"></strong></div>
+            <div><span class="small">Score</span><strong id="score"></strong></div>
+          </div>
+          <button class="action" id="replay">Click to play again <span aria-hidden="true">→</span></button>
+        </section>
+        <section class="card pause-card" id="pauseCard" hidden>
+          <h2>Watch paused</h2>
+          <button class="action" id="resume">Resume watch <span aria-hidden="true">→</span></button>
+        </section>
+      </div>
+    </section>
+    <footer class="kit">
+      <div class="kit-title"><span class="small">Keeper’s kit</span><span id="itemHint">Select an item to use it</span></div>
+      <div class="slots">
+        <button class="slot" type="button" data-item="key">
+          <span class="item-icon key" aria-hidden="true"></span><span><strong>Brass Key</strong><small></small></span>
+        </button>
+        <button class="slot" type="button" data-item="oil">
+          <span class="item-icon oil" aria-hidden="true"></span><span><strong>Oil Flask</strong><small></small></span>
+        </button>
+      </div>
+      <div class="controls">
+        <button id="mute" type="button" aria-pressed="false">Sound on <kbd>M</kbd></button>
+        <button id="pause" type="button">Pause <kbd>Esc</kbd></button>
+      </div>
+    </footer>
+  </main>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>
